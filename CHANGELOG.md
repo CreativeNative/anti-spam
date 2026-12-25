@@ -16,8 +16,12 @@ the checks it was missing.
   in `HoneypotFields`, which templates and controllers of every consuming application spell out.
 - A wiring test that boots a kernel with FrameworkBundle and this bundle only: the form factory
   adds the fields, the detector is autowired by its class name.
-- PHPStan (level max, strict and deprecation rules) and PHP-CS-Fixer, with the rule set of the
-  applications the package was taken out of.
+- PHPStan (level max, strict and deprecation rules, the stricter tier for packages) and
+  PHP-CS-Fixer. Rules and settings come from the shared files under `.dev-kit/` (described in
+  `.dev-kit/standards.md`), the same base the consuming applications use; `.dev-kit/` is not
+  part of the dist archive.
+- PHPUnit fails a run on a deprecation, a notice and unexpected output, next to warnings and
+  risky tests.
 - Composer scripts under the names the consuming projects use: `gate` (read-only: `cs-check`,
   `stan`, `test-fast`), `code-health` (the same with `cs-fix`), `test` (with coverage).
 - CI runs on PHP 8.5 next to 8.4, and runs `composer gate` instead of PHPUnit alone.

@@ -4,8 +4,11 @@
          bootstrap="vendor/autoload.php"
          colors="true"
          cacheDirectory=".phpunit.cache"
+         failOnDeprecation="true"
+         failOnNotice="true"
          failOnWarning="true"
-         failOnRisky="true">
+         failOnRisky="true"
+         beStrictAboutOutputDuringTests="true">
     <testsuites>
         <testsuite name="anti-spam">
             <directory>tests</directory>

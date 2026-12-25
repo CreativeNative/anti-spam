@@ -1,9 +1,12 @@
+includes:
+    # Level max and the strict rules, then the stricter tier for packages
+    # (.dev-kit/standards.md § 5).
+    - .dev-kit/phpstan.base.neon
+    - .dev-kit/phpstan.package.neon
+
 parameters:
-    level: max
     paths:
         - src
         - tests
         - config
     tmpDir: .phpstan.cache
-    reportUnmatchedIgnoredErrors: true
-    checkMissingOverrideMethodAttribute: true

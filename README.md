@@ -119,6 +119,10 @@ composer code-health   # the same with the style fixer; it rewrites files
 composer test          # PHPUnit with coverage (needs Xdebug or PCOV)
 ```
 
+The coding standard, the PHPStan settings and the rules for tests and releases are the ones of
+[`.dev-kit/standards.md`](.dev-kit/standards.md). The files under `.dev-kit/` are copies from a
+shared kit, recorded in `.claude/dev-kit.lock.json`: they are changed there, not here.
+
 The field names in `HoneypotFields` and the `honeypot` option are a contract with every
 application that uses the package: templates and controllers spell them out. The tests pin them;
 changing one is a breaking change.
