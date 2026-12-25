@@ -23,22 +23,23 @@ use Tmi\AntiSpam\HoneypotFields;
  *
  * Replaces the per-form copy-pasted honeypot blocks — set `honeypot => true`
  * in the form's configureOptions defaults instead.
- *
- * @extends AbstractTypeExtension
  */
 final class HoneypotTypeExtension extends AbstractTypeExtension
 {
+    #[\Override]
     public static function getExtendedTypes(): iterable
     {
         return [FormType::class];
     }
 
+    #[\Override]
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefault('honeypot', false);
         $resolver->setAllowedTypes('honeypot', 'bool');
     }
 
+    #[\Override]
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         if (true !== $options['honeypot']) {

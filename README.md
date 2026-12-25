@@ -110,6 +110,21 @@ $reason = $verifier->verify(
 Hostnames are normalized (lowercase + trailing `.local` strip for dev parity)
 before comparison. The widget JS + sitekey stay in your app.
 
+## Development
+
+```bash
+composer install
+composer gate          # read-only: cs-check + stan + test-fast
+composer code-health   # the same with the style fixer; it rewrites files
+composer test          # PHPUnit with coverage (needs Xdebug or PCOV)
+```
+
+The field names in `HoneypotFields` and the `honeypot` option are a contract with every
+application that uses the package: templates and controllers spell them out. The tests pin them;
+changing one is a breaking change.
+
+Release history: [`CHANGELOG.md`](CHANGELOG.md).
+
 ## License
 
 MIT.

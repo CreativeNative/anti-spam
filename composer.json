@@ -30,7 +30,14 @@
         "symfony/uid": "^7.3 || ^8.0"
     },
     "require-dev": {
-        "phpunit/phpunit": "^12.0"
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": "^12.5 || ^13.0",
+        "symfony/framework-bundle": "^7.3 || ^8.0"
     },
     "minimum-stability": "stable",
     "prefer-stable": true,
@@ -43,6 +50,40 @@
         "psr-4": {
             "Tmi\\AntiSpam\\Tests\\": "tests/"
         }
+    },
+    "scripts": {
+        "test": "XDEBUG_MODE=coverage vendor/bin/phpunit --coverage-text",
+        "test-fast": "XDEBUG_MODE=off vendor/bin/phpunit --no-coverage",
+        "stan": "vendor/bin/phpstan analyse --memory-limit=512M",
+        "cs-check": "vendor/bin/php-cs-fixer fix --dry-run --diff",
+        "cs-fix": "vendor/bin/php-cs-fixer fix",
+        "gate": [
+            "@cs-check",
+            "@stan",
+            "@test-fast"
+        ],
+        "code-health": [
+            "@cs-fix",
+            "@stan",
+            "@test-fast"
+        ]
+    },
+    "scripts-descriptions": {
+        "gate": "The full check, read-only: style, PHPStan, tests.",
+        "code-health": "The same steps with the style fixer; it rewrites files.",
+        "test": "PHPUnit with coverage (needs Xdebug or PCOV).",
+        "test-fast": "PHPUnit without coverage."
+    },
+    "config": {
+        "allow-plugins": {
+            "phpstan/extension-installer": true
+        },
+        "policy": {
+            "cooldown": {
+                "period": "7 days"
+            }
+        },
+        "sort-packages": true
     },
     "extra": {
         "symfony": {

@@ -12,8 +12,8 @@ use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
  * tmi/anti-spam — framework-light, presentation-free anti-spam primitives.
  *
  * Registers:
- *  - {@see \Tmi\AntiSpam\Service\SpamGuard} — honeypot + timestamp + JS-token detector
- *  - {@see \Tmi\AntiSpam\Form\Extension\HoneypotTypeExtension} — opt-in form-type
+ *  - {@see Service\SpamGuard} — honeypot + timestamp + JS-token detector
+ *  - {@see Form\Extension\HoneypotTypeExtension} — opt-in form-type
  *    extension that injects the three hidden spam-signal fields into any form
  *    that sets `honeypot => true`.
  *
@@ -21,8 +21,12 @@ use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
  */
 final class TmiAntiSpamBundle extends AbstractBundle
 {
+    /**
+     * @param array<array-key, mixed> $config
+     */
+    #[\Override]
     public function loadExtension(array $config, ContainerConfigurator $container, ContainerBuilder $builder): void
     {
-        $container->import(\dirname(__DIR__) . '/config/services.php');
+        $container->import(\dirname(__DIR__).'/config/services.php');
     }
 }

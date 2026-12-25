@@ -23,10 +23,10 @@ use Tmi\AntiSpam\Service\TurnstileVerifier;
 #[CoversClass(TurnstileVerifier::class)]
 final class TurnstileVerifierTest extends TestCase
 {
-    private const string SECRET          = '1x0000000000000000000000000000000AA';
-    private const string ACTION          = 'newsletter';
-    private const string IP              = '203.0.113.42';
-    private const array ALLOWED          = ['terra-mia.immo', 'ferienhaussizilien.de'];
+    private const string SECRET = '1x0000000000000000000000000000000AA';
+    private const string ACTION = 'newsletter';
+    private const string IP     = '203.0.113.42';
+    private const array ALLOWED = ['terra-mia.immo', 'ferienhaussizilien.de'];
 
     public function testSuccessReturnsNull(): void
     {
@@ -139,6 +139,7 @@ final class CapturingLogger extends AbstractLogger
     /**
      * @param array<array-key, mixed> $context
      */
+    #[\Override]
     public function log($level, \Stringable|string $message, array $context = []): void
     {
         $this->records[] = [
